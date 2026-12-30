@@ -1,0 +1,535 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qelviora | Suppliers</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #0b1120;
+    color: #f1f5f9;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    background: #111827;
+    padding: 25px 18px;
+    position: fixed;
+    border-right: 1px solid #263244;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 700;
+    color: #a78bfa;
+    margin-bottom: 40px;
+}
+
+.sidebar h4 {
+    color: #64748b;
+    font-size: 11px;
+    margin: 20px 12px;
+    letter-spacing: 1px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 13px 14px;
+    margin-bottom: 8px;
+    text-decoration: none;
+    color: #94a3b8;
+    border-radius: 9px;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #312e81;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    width: calc(100% - 250px);
+    padding: 35px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.header h1 {
+    font-size: 27px;
+}
+
+.header p {
+    color: #94a3b8;
+    margin-top: 8px;
+    font-size: 14px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    border-radius: 8px;
+    padding: 11px 16px;
+    font-weight: 600;
+}
+
+.add-btn {
+    background: #7c3aed;
+    color: white;
+}
+
+.add-btn:hover {
+    background: #6d28d9;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 14px;
+    padding: 22px;
+}
+
+.stat-card p {
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.stat-card h2 {
+    font-size: 25px;
+    margin-top: 12px;
+}
+
+.table-card {
+    background: #111827;
+    border: 1px solid #263244;
+    border-radius: 14px;
+    padding: 24px;
+}
+
+.table-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.table-header h2 {
+    font-size: 18px;
+}
+
+.search {
+    background: #0b1120;
+    border: 1px solid #334155;
+    color: white;
+    padding: 11px 14px;
+    border-radius: 8px;
+    width: 250px;
+    outline: none;
+}
+
+.search:focus {
+    border-color: #8b5cf6;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th {
+    text-align: left;
+    color: #64748b;
+    font-size: 12px;
+    padding: 15px 12px;
+    border-bottom: 1px solid #263244;
+}
+
+td {
+    padding: 17px 12px;
+    font-size: 13px;
+    border-bottom: 1px solid #263244;
+}
+
+.company {
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    background: #312e81;
+    color: #c4b5fd;
+}
+
+.delete-btn {
+    background: #7f1d1d;
+    color: #fca5a5;
+    padding: 7px 10px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 15px;
+}
+
+.modal-content {
+    background: #111827;
+    border: 1px solid #334155;
+    padding: 28px;
+    border-radius: 15px;
+    width: 450px;
+    max-width: 100%;
+}
+
+.modal-content h2 {
+    margin-bottom: 22px;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    background: #0b1120;
+    border: 1px solid #334155;
+    color: white;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #8b5cf6;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.cancel-btn {
+    background: #334155;
+    color: white;
+}
+
+@media(max-width: 1000px) {
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 190px;
+    }
+
+    .main {
+        margin-left: 190px;
+        width: calc(100% - 190px);
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+    <div class="logo">Qelviora.</div>
+
+    <h4>MAIN MENU</h4>
+    <a href="index.html">▦ Dashboard</a>
+    <a href="analytics.html">◈ Analytics</a>
+    <a href="reports.html">▤ Reports</a>
+
+    <h4>MANAGEMENT</h4>
+    <a href="customers.html">♙ Customers</a>
+    <a href="products.html">▣ Products</a>
+    <a href="orders.html">🛒 Orders</a>
+    <a href="inventory.html">▤ Inventory</a>
+    <a href="employees.html">♙ Employees</a>
+    <a href="suppliers.html" class="active">♧ Suppliers</a>
+</div>
+
+<div class="main">
+
+    <div class="header">
+        <div>
+            <h1>Supplier Management</h1>
+            <p>Manage supplier details and company information.</p>
+        </div>
+
+        <button class="add-btn" onclick="openModal()">+ Add Supplier</button>
+    </div>
+
+    <div class="stats">
+        <div class="stat-card">
+            <p>Total Suppliers</p>
+            <h2 id="totalSuppliers">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Total Companies</p>
+            <h2 id="totalCompanies">0</h2>
+        </div>
+
+        <div class="stat-card">
+            <p>Supplier Records</p>
+            <h2 id="totalRecords">0</h2>
+        </div>
+    </div>
+
+    <div class="table-card">
+        <div class="table-header">
+            <h2>All Suppliers</h2>
+
+            <input type="text" id="searchInput" class="search"
+            placeholder="Search suppliers..." oninput="displaySuppliers()">
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SUPPLIER ID</th>
+                        <th>SUPPLIER NAME</th>
+                        <th>COMPANY</th>
+                        <th>EMAIL</th>
+                        <th>PHONE</th>
+                        <th>ADDRESS</th>
+                        <th>ACTION</th>
+                    </tr>
+                </thead>
+
+                <tbody id="supplierTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</div>
+
+<div class="modal" id="supplierModal">
+    <div class="modal-content">
+        <h2>Add New Supplier</h2>
+
+        <form id="supplierForm">
+
+            <div class="form-group">
+                <label>Supplier Name</label>
+                <input type="text" id="supplierName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" id="companyName" required>
+            </div>
+
+            <div class="form-group">
+                <label>Email Address</label>
+                <input type="email" id="supplierEmail" required>
+            </div>
+
+            <div class="form-group">
+                <label>Phone Number</label>
+                <input type="tel" id="supplierPhone" required>
+            </div>
+
+            <div class="form-group">
+                <label>Address</label>
+                <input type="text" id="supplierAddress" required>
+            </div>
+
+            <div class="modal-actions">
+                <button type="button" class="cancel-btn" onclick="closeModal()">Cancel</button>
+                <button type="submit" class="add-btn">Save Supplier</button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<script>
+let suppliers = JSON.parse(localStorage.getItem("qelvioraSuppliers")) || [
+    {
+        id: "SUP-1001",
+        name: "Amit Shah",
+        company: "TechWorld Solutions",
+        email: "amit@techworld.com",
+        phone: "9876543210",
+        address: "Pune"
+    },
+    {
+        id: "SUP-1002",
+        name: "Neha Kulkarni",
+        company: "Digital Products India",
+        email: "neha@digitalproducts.com",
+        phone: "9876543211",
+        address: "Mumbai"
+    },
+    {
+        id: "SUP-1003",
+        name: "Raj Mehta",
+        company: "Smart Electronics",
+        email: "raj@smartelectronics.com",
+        phone: "9876543212",
+        address: "Nashik"
+    },
+    {
+        id: "SUP-1004",
+        name: "Pooja Desai",
+        company: "Office Essentials",
+        email: "pooja@officeessentials.com",
+        phone: "9876543213",
+        address: "Pimpri"
+    }
+];
+
+function saveSuppliers() {
+    localStorage.setItem("qelvioraSuppliers", JSON.stringify(suppliers));
+}
+
+function displaySuppliers() {
+    const table = document.getElementById("supplierTable");
+    const search = document.getElementById("searchInput").value.toLowerCase();
+
+    table.innerHTML = "";
+
+    const filteredSuppliers = suppliers.filter(supplier =>
+        supplier.name.toLowerCase().includes(search) ||
+        supplier.company.toLowerCase().includes(search) ||
+        supplier.email.toLowerCase().includes(search) ||
+        supplier.phone.toLowerCase().includes(search) ||
+        supplier.address.toLowerCase().includes(search) ||
+        supplier.id.toLowerCase().includes(search)
+    );
+
+    filteredSuppliers.forEach(supplier => {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td><strong>${supplier.id}</strong></td>
+            <td>${supplier.name}</td>
+            <td><span class="company">${supplier.company}</span></td>
+            <td>${supplier.email}</td>
+            <td>${supplier.phone}</td>
+            <td>${supplier.address}</td>
+            <td>
+                <button class="delete-btn" onclick="deleteSupplier('${supplier.id}')">Delete</button>
+            </td>
+        `;
+
+        table.appendChild(row);
+    });
+
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById("totalSuppliers").textContent = suppliers.length;
+
+    const companies = [...new Set(suppliers.map(supplier => supplier.company))];
+
+    document.getElementById("totalCompanies").textContent = companies.length;
+
+    document.getElementById("totalRecords").textContent = suppliers.length;
+}
+
+function openModal() {
+    document.getElementById("supplierModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("supplierModal").style.display = "none";
+    document.getElementById("supplierForm").reset();
+}
+
+document.getElementById("supplierForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const name = document.getElementById("supplierName").value.trim();
+    const company = document.getElementById("companyName").value.trim();
+    const email = document.getElementById("supplierEmail").value.trim();
+    const phone = document.getElementById("supplierPhone").value.trim();
+    const address = document.getElementById("supplierAddress").value.trim();
+
+    if (!name || !company || !email || !phone || !address) {
+        alert("Please enter all supplier details.");
+        return;
+    }
+
+    suppliers.push({
+        id: "SUP-" + Date.now().toString().slice(-6),
+        name: name,
+        company: company,
+        email: email,
+        phone: phone,
+        address: address
+    });
+
+    saveSuppliers();
+    closeModal();
+    displaySuppliers();
+});
+
+function deleteSupplier(id) {
+    if (confirm("Are you sure you want to delete this supplier?")) {
+        suppliers = suppliers.filter(supplier => supplier.id !== id);
+
+        saveSuppliers();
+        displaySuppliers();
+    }
+}
+
+displaySuppliers();
+</script>
+
+</body>
+</html>
+```

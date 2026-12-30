@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qelviora | Finance & Profit Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f6fb;
+    color: #202338;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #17182d;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    color: #c9cadd;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #7357e8;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #777b91;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000008;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: #777b91;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.card h2 {
+    margin-bottom: 0;
+    color: #7357e8;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dedfee;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus {
+    border-color: #7357e8;
+}
+
+button {
+    padding: 11px 18px;
+    background: #7357e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #5d43ca;
+}
+
+@media(max-width: 760px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">QELVIORA</div>
+
+    <a href="index.html">▦ Dashboard</a>
+    <a href="analytics.html">◷ Analytics</a>
+    <a href="reports.html">▤ Reports</a>
+
+    <a href="orders.html">🛒 Sales & Orders</a>
+    <a href="products.html">▣ Products</a>
+    <a href="customers.html">♙ Customers</a>
+    <a href="employees.html">♧ Employees</a>
+    <a href="inventory.html">▤ Inventory</a>
+    <a href="suppliers.html">♧ Suppliers</a>
+
+    <a href="expenses.html">💸 Expense Management</a>
+    <a href="finance.html" class="active">📊 Finance & Profit</a>
+    <a href="returns.html">↩ Returns & Refunds</a>
+
+    <a href="notifications.html">♢ Notifications</a>
+    <a href="settings.html">⚙ Settings</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h1>Finance & Profit Management</h1>
+
+    <p class="subtitle">
+        Monitor business revenue, expenses, profit and cash flow.
+    </p>
+
+    <!-- SUMMARY CARDS -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Revenue</h3>
+            <h2 id="totalRevenue">₹0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Expenses</h3>
+            <h2 id="totalExpenses">₹0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Net Profit</h3>
+            <h2 id="netProfit">₹0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Net Cash Flow</h3>
+            <h2 id="netCashFlow">₹0.00</h2>
+        </div>
+
+    </div>
+
+    <!-- FINANCE CALCULATOR -->
+    <div class="card">
+
+        <h2 style="color:#202338;">Finance Calculator</h2>
+
+        <br>
+
+        <form id="financeForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Total Revenue (₹)</label>
+                    <input type="number" id="revenue"
+                           min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div>
+                    <label>Total Expenses (₹)</label>
+                    <input type="number" id="expenses"
+                           min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div>
+                    <label>Cash In (₹)</label>
+                    <input type="number" id="cashIn"
+                           min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div>
+                    <label>Cash Out (₹)</label>
+                    <input type="number" id="cashOut"
+                           min="0" step="0.01"
+                           value="0" required>
+                </div>
+
+                <div style="display:flex;align-items:end;">
+                    <button type="submit">Calculate & Save</button>
+                </div>
+
+            </div>
+
+        </form>
+
+        <br>
+
+        <p style="color:#777b91;font-size:13px;">
+            Enter your business figures to calculate profit and cash flow.
+        </p>
+
+    </div>
+
+</div>
+
+<script>
+
+const financeKey = "qelvioraFinance";
+
+const revenueInput = document.getElementById("revenue");
+const expensesInput = document.getElementById("expenses");
+const cashInInput = document.getElementById("cashIn");
+const cashOutInput = document.getElementById("cashOut");
+
+function formatMoney(amount) {
+
+    return "₹" + Number(amount).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+function calculateFinance() {
+
+    const revenue = Number(revenueInput.value) || 0;
+    const expenses = Number(expensesInput.value) || 0;
+    const cashIn = Number(cashInInput.value) || 0;
+    const cashOut = Number(cashOutInput.value) || 0;
+
+    const profit = revenue - expenses;
+    const cashFlow = cashIn - cashOut;
+
+    document.getElementById("totalRevenue").textContent =
+        formatMoney(revenue);
+
+    document.getElementById("totalExpenses").textContent =
+        formatMoney(expenses);
+
+    document.getElementById("netProfit").textContent =
+        formatMoney(profit);
+
+    document.getElementById("netCashFlow").textContent =
+        formatMoney(cashFlow);
+
+}
+
+document.getElementById("financeForm").addEventListener(
+    "submit",
+    function(event) {
+
+        event.preventDefault();
+
+        const financeData = {
+
+            revenue: revenueInput.value,
+            expenses: expensesInput.value,
+            cashIn: cashInInput.value,
+            cashOut: cashOutInput.value
+
+        };
+
+        localStorage.setItem(
+            financeKey,
+            JSON.stringify(financeData)
+        );
+
+        calculateFinance();
+
+        alert("Finance data saved successfully!");
+
+    }
+);
+
+const savedFinance = JSON.parse(
+    localStorage.getItem(financeKey) || "null"
+);
+
+if (savedFinance) {
+
+    revenueInput.value = savedFinance.revenue;
+    expensesInput.value = savedFinance.expenses;
+    cashInInput.value = savedFinance.cashIn;
+    cashOutInput.value = savedFinance.cashOut;
+
+}
+
+calculateFinance();
+
+</script>
+
+</body>
+</html>

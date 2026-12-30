@@ -1,0 +1,465 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qelviora | Returns & Refund Management</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: #f5f6fb;
+    color: #202338;
+}
+
+.sidebar {
+    width: 250px;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: #17182d;
+    padding: 25px 15px;
+    overflow-y: auto;
+}
+
+.logo {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+    padding: 10px;
+    margin-bottom: 25px;
+}
+
+.sidebar a {
+    display: block;
+    padding: 12px;
+    color: #c9cadd;
+    text-decoration: none;
+    border-radius: 8px;
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.sidebar a:hover,
+.sidebar a.active {
+    background: #7357e8;
+    color: white;
+}
+
+.main {
+    margin-left: 250px;
+    padding: 30px;
+}
+
+h1 {
+    margin-top: 0;
+}
+
+.subtitle {
+    color: #777b91;
+    margin-bottom: 25px;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: white;
+    padding: 22px;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px #00000008;
+    margin-bottom: 22px;
+}
+
+.card h3 {
+    color: #777b91;
+    font-size: 14px;
+    margin-top: 0;
+}
+
+.card h2 {
+    margin-bottom: 0;
+    color: #7357e8;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    font-size: 14px;
+}
+
+input, select {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #dedfee;
+    border-radius: 8px;
+    outline: none;
+}
+
+input:focus, select:focus {
+    border-color: #7357e8;
+}
+
+button {
+    padding: 11px 18px;
+    background: #7357e8;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+button:hover {
+    background: #5d43ca;
+}
+
+.delete-btn {
+    background: #ef4444;
+    padding: 7px 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 700px;
+}
+
+th, td {
+    padding: 14px;
+    border-bottom: 1px solid #eeeef5;
+    text-align: left;
+}
+
+th {
+    background: #fafaff;
+    color: #777b91;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+@media(max-width: 760px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+
+    .main {
+        margin-left: 0;
+        padding: 18px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+
+    <div class="logo">QELVIORA</div>
+
+    <a href="index.html">▦ Dashboard</a>
+    <a href="analytics.html">◷ Analytics</a>
+    <a href="reports.html">▤ Reports</a>
+
+    <a href="orders.html">🛒 Sales & Orders</a>
+    <a href="products.html">▣ Products</a>
+    <a href="customers.html">♙ Customers</a>
+    <a href="employees.html">♧ Employees</a>
+    <a href="inventory.html">▤ Inventory</a>
+    <a href="suppliers.html">♧ Suppliers</a>
+
+    <a href="expenses.html">💸 Expense Management</a>
+    <a href="finance.html">📊 Finance & Profit</a>
+    <a href="returns.html" class="active">↩ Returns & Refunds</a>
+
+    <a href="notifications.html">♢ Notifications</a>
+    <a href="settings.html">⚙ Settings</a>
+
+</div>
+
+<!-- MAIN CONTENT -->
+<div class="main">
+
+    <h1>Returns & Refund Management</h1>
+
+    <p class="subtitle">
+        Manage returned products, refund requests and return status.
+    </p>
+
+    <!-- SUMMARY CARDS -->
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Return Requests</h3>
+            <h2 id="totalReturns">0</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Refund Amount</h3>
+            <h2 id="totalRefund">₹0.00</h2>
+        </div>
+
+        <div class="card">
+            <h3>Pending Requests</h3>
+            <h2 id="pendingReturns">0</h2>
+        </div>
+
+    </div>
+
+    <!-- ADD RETURN REQUEST -->
+    <div class="card">
+
+        <h2 style="color:#202338;">Add Return Request</h2>
+
+        <br>
+
+        <form id="returnForm">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Order ID</label>
+                    <input type="text" id="orderId"
+                           placeholder="Enter Order ID" required>
+                </div>
+
+                <div>
+                    <label>Product Name</label>
+                    <input type="text" id="productName"
+                           placeholder="Enter product name" required>
+                </div>
+
+                <div>
+                    <label>Refund Amount (₹)</label>
+                    <input type="number" id="refundAmount"
+                           min="0" step="0.01"
+                           placeholder="Enter refund amount" required>
+                </div>
+
+                <div>
+                    <label>Return Reason</label>
+                    <select id="reason">
+                        <option>Damaged Item</option>
+                        <option>Wrong Product</option>
+                        <option>Product Defective</option>
+                        <option>Item Not Needed</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Return Status</label>
+                    <select id="status">
+                        <option>Pending</option>
+                        <option>Approved</option>
+                        <option>Rejected</option>
+                        <option>Refunded</option>
+                    </select>
+                </div>
+
+                <div style="display:flex;align-items:end;">
+                    <button type="submit">+ Add Return</button>
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    <!-- RETURN TABLE -->
+    <div class="card">
+
+        <h2 style="color:#202338;">Return Requests</h2>
+
+        <br>
+
+        <div class="table-container">
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Product Name</th>
+                        <th>Refund Amount</th>
+                        <th>Reason</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="returnTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let returnsData = JSON.parse(
+    localStorage.getItem("qelvioraReturns") || "[]"
+);
+
+const form = document.getElementById("returnForm");
+
+function formatMoney(amount) {
+
+    return "₹" + Number(amount).toLocaleString("en-IN", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    });
+
+}
+
+function renderReturns() {
+
+    const table = document.getElementById("returnTable");
+
+    document.getElementById("totalReturns").textContent =
+        returnsData.length;
+
+    const totalRefund = returnsData
+        .filter(item => item.status !== "Rejected")
+        .reduce((sum, item) => sum + Number(item.amount), 0);
+
+    document.getElementById("totalRefund").textContent =
+        formatMoney(totalRefund);
+
+    const pendingCount = returnsData.filter(
+        item => item.status === "Pending"
+    ).length;
+
+    document.getElementById("pendingReturns").textContent =
+        pendingCount;
+
+    if (returnsData.length === 0) {
+
+        table.innerHTML = `
+            <tr>
+                <td colspan="6" style="text-align:center;">
+                    No return requests added yet.
+                </td>
+            </tr>
+        `;
+
+    } else {
+
+        table.innerHTML = returnsData.map((item, index) => `
+            <tr>
+
+                <td>${item.order}</td>
+
+                <td>${item.product}</td>
+
+                <td>${formatMoney(item.amount)}</td>
+
+                <td>${item.reason}</td>
+
+                <td>
+                    <select onchange="changeStatus(${index}, this.value)">
+                        ${["Pending", "Approved", "Rejected", "Refunded"]
+                            .map(status => `
+                                <option ${status === item.status ? "selected" : ""}>
+                                    ${status}
+                                </option>
+                            `).join("")}
+                    </select>
+                </td>
+
+                <td>
+                    <button class="delete-btn"
+                    onclick="deleteReturn(${index})">
+                    Delete
+                    </button>
+                </td>
+
+            </tr>
+        `).join("");
+
+    }
+
+    localStorage.setItem(
+        "qelvioraReturns",
+        JSON.stringify(returnsData)
+    );
+
+}
+
+form.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    const returnItem = {
+
+        order: document.getElementById("orderId").value,
+
+        product: document.getElementById("productName").value,
+
+        amount: Number(document.getElementById("refundAmount").value),
+
+        reason: document.getElementById("reason").value,
+
+        status: document.getElementById("status").value
+
+    };
+
+    returnsData.unshift(returnItem);
+
+    form.reset();
+
+    renderReturns();
+
+});
+
+function changeStatus(index, newStatus) {
+
+    returnsData[index].status = newStatus;
+
+    renderReturns();
+
+}
+
+function deleteReturn(index) {
+
+    if (confirm("Are you sure you want to delete this return request?")) {
+
+        returnsData.splice(index, 1);
+
+        renderReturns();
+
+    }
+
+}
+
+renderReturns();
+
+</script>
+
+</body>
+</html>

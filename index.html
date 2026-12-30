@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qelviora | Dashboard</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #0b1020;
+    color: #f1f5f9;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    height: 100vh;
+    position: fixed;
+    background: #11182b;
+    border-right: 1px solid #263149;
+    padding: 25px 18px;
+    overflow-y: auto;
+}
+
+/* QELVIORA BUILT-IN LOGO */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    margin-bottom: 35px;
+    padding: 7px 5px;
+}
+
+.logo-mark {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #1677ff, #0752c7);
+    box-shadow: 0 5px 16px rgba(22, 119, 255, 0.22);
+}
+
+.logo-mark svg {
+    width: 29px;
+    height: 29px;
+    display: block;
+}
+
+.logo-copy {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.logo-name {
+    font-size: 19px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: -0.65px;
+    color: #f1f5f9;
+}
+
+.logo-name span {
+    color: #45a3ff;
+}
+
+.logo-tagline {
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.45px;
+    color: #7f93b5;
+    text-transform: uppercase;
+}
+
+.menu-title {
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 25px 12px 12px;
+}
+
+.menu a {
+    display: block;
+    text-decoration: none;
+    color: #94a3b8;
+    padding: 13px 14px;
+    margin-bottom: 5px;
+    border-radius: 10px;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.menu a:hover,
+.menu a.active {
+    background: #252344;
+    color: #a78bfa;
+}
+
+/* MAIN */
+
+.main {
+    margin-left: 245px;
+    padding: 30px;
+}
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.header p {
+    color: #94a3b8;
+    margin-top: 8px;
+    font-size: 13px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.profile {
+    background: #171f33;
+    padding: 12px 18px;
+    border-radius: 10px;
+    border: 1px solid #263149;
+    color: #c4b5fd;
+    font-size: 13px;
+}
+
+/* NOTIFICATION */
+
+.notification-bell {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: #171f33;
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid #263149;
+    color: #c4b5fd;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.notification-bell:hover {
+    background: #252344;
+    transform: translateY(-2px);
+}
+
+.notification-badge {
+    position: absolute;
+    top: -7px;
+    right: -7px;
+    background: #ef4444;
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 7px;
+    border-radius: 50%;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* SUMMARY CARDS */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: #151d30;
+    border: 1px solid #263149;
+    border-radius: 16px;
+    padding: 22px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+    border-color: #7c3aed;
+}
+
+.card p {
+    color: #94a3b8;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.card h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+}
+
+.growth {
+    color: #34d399;
+    font-size: 12px;
+}
+
+/* CHARTS */
+
+.charts {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.chart-card {
+    background: #151d30;
+    border: 1px solid #263149;
+    border-radius: 16px;
+    padding: 22px;
+}
+
+.chart-card h3 {
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+.chart-container {
+    height: 300px;
+    position: relative;
+}
+
+/* TRANSACTION TABLE */
+
+.table-card {
+    background: #151d30;
+    border: 1px solid #263149;
+    border-radius: 16px;
+    padding: 22px;
+    overflow-x: auto;
+}
+
+.table-card h3 {
+    margin-bottom: 20px;
+    font-size: 16px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+th, td {
+    padding: 15px;
+    text-align: left;
+    border-bottom: 1px solid #263149;
+    font-size: 13px;
+}
+
+th {
+    color: #94a3b8;
+}
+
+td {
+    color: #cbd5e1;
+}
+
+.status {
+    color: #34d399;
+    background: #12352e;
+    padding: 6px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1100px) {
+    .cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .charts {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 700px) {
+    .sidebar {
+        width: 180px;
+    }
+
+    .main {
+        margin-left: 180px;
+        padding: 18px;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<aside class="sidebar">
+
+    <!-- QELVIORA BUILT-IN SYSTEM LOGO -->
+
+    <div class="logo">
+        <div class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="14" cy="14" r="9.2" stroke="white" stroke-width="3.2"/>
+                <path d="M20.5 20.5L27 27" stroke="#BFE8FF" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M10 17V13.5M14 17V10.5M18 17V12" stroke="#BFE8FF" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+        </div>
+
+        <div class="logo-copy">
+            <div class="logo-name">Qelviora<span>.</span></div>
+            <div class="logo-tagline">Business Suite</div>
+        </div>
+    </div>
+
+    <div class="menu-title">WORKSPACE</div>
+
+    <nav class="menu">
+        <a href="index.html" class="active">▦ Dashboard</a>
+        <a href="analytics.html">◈ Analytics</a>
+        <a href="reports.html">▤ Reports</a>
+        <a href="orders.html">↗ Sales & Orders</a>
+    </nav>
+
+    <div class="menu-title">MANAGEMENT</div>
+
+    <nav class="menu">
+        <a href="products.html">▣ Products</a>
+        <a href="customers.html">♙ Customers</a>
+        <a href="employees.html">♧ Employees</a>
+        <a href="inventory.html">▤ Inventory</a>
+        <a href="suppliers.html">♧ Suppliers</a>
+    </nav>
+
+    <div class="menu-title">FINANCE</div>
+
+    <nav class="menu">
+        <a href="expenses.html">💸 Expenses</a>
+        <a href="finance.html">💰 Finance & Profit</a>
+        <a href="returns.html">↩ Returns & Refunds</a>
+    </nav>
+
+    <div class="menu-title">SYSTEM</div>
+
+    <nav class="menu">
+        <a href="notifications.html">🔔 Notifications</a>
+        <a href="settings.html">⚙ Settings</a>
+    </nav>
+
+</aside>
+
+<!-- MAIN DASHBOARD -->
+
+<main class="main">
+
+    <div class="header">
+
+        <div>
+            <h1>Dashboard</h1>
+            <p>Welcome back! Here's your business overview.</p>
+        </div>
+
+        <div class="header-right">
+
+            <a href="notifications.html"
+               class="notification-bell"
+               title="View Notifications">
+
+                🔔
+
+                <span id="notificationBadge"
+                      class="notification-badge">
+                    0
+                </span>
+
+            </a>
+
+            <div class="profile">Admin Profile</div>
+
+        </div>
+
+    </div>
+
+    <!-- SUMMARY CARDS -->
+
+    <section class="cards">
+
+        <div class="card">
+            <p>Total Revenue</p>
+            <h2>₹8,42,500</h2>
+            <div class="growth">↗ 18.6% increase</div>
+        </div>
+
+        <div class="card">
+            <p>Net Profit</p>
+            <h2>₹2,16,800</h2>
+            <div class="growth">↗ 12.4% increase</div>
+        </div>
+
+        <div class="card">
+            <p>Total Orders</p>
+            <h2>1,248</h2>
+            <div class="growth">↗ 9.2% increase</div>
+        </div>
+
+        <div class="card">
+            <p>Total Customers</p>
+            <h2>856</h2>
+            <div class="growth">↗ 15.3% increase</div>
+        </div>
+
+    </section>
+
+    <!-- CHARTS -->
+
+    <section class="charts">
+
+        <div class="chart-card">
+
+            <h3>Revenue Overview</h3>
+
+            <div class="chart-container">
+                <canvas id="revenueChart"></canvas>
+            </div>
+
+        </div>
+
+        <div class="chart-card">
+
+            <h3>Sales Distribution</h3>
+
+            <div class="chart-container">
+                <canvas id="salesChart"></canvas>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- RECENT TRANSACTIONS -->
+
+    <section class="table-card">
+
+        <h3>Recent Transactions</h3>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>Transaction ID</th>
+                    <th>Customer</th>
+                    <th>Product</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+
+            <tbody>
+
+                <tr>
+                    <td>#QEL1001</td>
+                    <td>Rahul Sharma</td>
+                    <td>Laptop</td>
+                    <td>₹65,000</td>
+                    <td><span class="status">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#QEL1002</td>
+                    <td>Priya Patel</td>
+                    <td>Smartphone</td>
+                    <td>₹25,000</td>
+                    <td><span class="status">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#QEL1003</td>
+                    <td>Amit Verma</td>
+                    <td>Headphones</td>
+                    <td>₹4,500</td>
+                    <td><span class="status">Completed</span></td>
+                </tr>
+
+                <tr>
+                    <td>#QEL1004</td>
+                    <td>Neha Singh</td>
+                    <td>Smart Watch</td>
+                    <td>₹8,000</td>
+                    <td><span class="status">Completed</span></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+
+    </section>
+
+</main>
+
+<!-- REVENUE CHART -->
+
+<script>
+
+new Chart(document.getElementById("revenueChart"), {
+
+    type: "line",
+
+    data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+
+        datasets: [{
+            label: "Revenue",
+            data: [45000, 62000, 58000, 85000, 92000, 110000],
+            borderColor: "#a78bfa",
+            backgroundColor: "rgba(167,139,250,0.12)",
+            fill: true,
+            tension: 0.4,
+            borderWidth: 3
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#cbd5e1"
+                }
+            }
+        },
+
+        scales: {
+            x: {
+                ticks: {
+                    color: "#94a3b8"
+                },
+                grid: {
+                    color: "#263149"
+                }
+            },
+
+            y: {
+                ticks: {
+                    color: "#94a3b8"
+                },
+                grid: {
+                    color: "#263149"
+                }
+            }
+        }
+    }
+
+});
+
+<!-- SALES DISTRIBUTION CHART -->
+
+new Chart(document.getElementById("salesChart"), {
+
+    type: "doughnut",
+
+    data: {
+        labels: ["Electronics", "Fashion", "Home", "Accessories"],
+
+        datasets: [{
+            data: [42, 28, 18, 12],
+            backgroundColor: [
+                "#8b5cf6",
+                "#6366f1",
+                "#06b6d4",
+                "#34d399"
+            ],
+            borderWidth: 0
+        }]
+    },
+
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+
+        plugins: {
+            legend: {
+                position: "bottom",
+
+                labels: {
+                    color: "#cbd5e1",
+                    padding: 18
+                }
+            }
+        }
+    }
+
+});
+
+</script>
+
+<!-- NOTIFICATION BADGE CONNECTION -->
+
+<script>
+
+function updateNotificationBadge() {
+
+    let notifications = JSON.parse(
+        localStorage.getItem("qelvioraNotifications")
+    ) || [];
+
+    let unreadCount = notifications.filter(
+        notification => !notification.read
+    ).length;
+
+    let badge = document.getElementById("notificationBadge");
+
+    badge.innerText = unreadCount;
+
+    if (unreadCount === 0) {
+        badge.style.display = "none";
+    } else {
+        badge.style.display = "inline-block";
+    }
+
+}
+
+updateNotificationBadge();
+
+</script>
+
+</body>
+</html>
